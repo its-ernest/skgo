@@ -1,0 +1,8 @@
+# Build and coverage artifacts
+coverage.out
+coverage.html
+*.test
+
+# Editor / OS files
+.DS_Store
+*.swp
