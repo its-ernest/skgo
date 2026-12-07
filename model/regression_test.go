@@ -41,7 +41,7 @@ func TestLinearRegressionNoIntercept(t *testing.T) {
 	X := [][]float64{{1}, {2}, {3}, {4}}
 	y := []float64{2, 4, 6, 8}
 
-	m := NewLinearRegression(WithFitIntercept(false))
+	m := NewLinearRegression(WithLinearFitIntercept(false))
 	if err := m.Fit(X, y); err != nil {
 		t.Fatalf("Fit: %v", err)
 	}

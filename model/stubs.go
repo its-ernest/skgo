@@ -83,27 +83,6 @@ func (m *KNeighborsRegressor) Score(X [][]float64, y []float64) (float64, error)
 
 // --- Classification ---
 
-// LogisticRegression is a linear classifier (planned).
-type LogisticRegression struct{}
-
-// NewLogisticRegression returns a LogisticRegression stub.
-func NewLogisticRegression() *LogisticRegression { return &LogisticRegression{} }
-
-// Fit implements skgo.Classifier.
-func (m *LogisticRegression) Fit(X [][]float64, y []float64) error {
-	return skgo.ErrNotImplemented
-}
-
-// Predict implements skgo.Classifier.
-func (m *LogisticRegression) Predict(X [][]float64) ([]int, error) {
-	return nil, skgo.ErrNotImplemented
-}
-
-// Score implements skgo.Classifier.
-func (m *LogisticRegression) Score(X [][]float64, y []int) (float64, error) {
-	return 0, skgo.ErrNotImplemented
-}
-
 // KNeighborsClassifier predicts by majority vote of neighbors (planned).
 type KNeighborsClassifier struct{}
 
