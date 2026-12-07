@@ -1,5 +1,8 @@
 // Package datasets provides synthetic data generators and small built-in
 // datasets for examples, tests, and benchmarks.
+//
+// Use these generators to quickly create data when you want to experiment with
+// an estimator without loading an external dataset.
 package datasets
 
 import (
@@ -11,17 +14,21 @@ import (
 
 // RegressionConfig configures MakeRegression.
 type RegressionConfig struct {
-	// Samples is the number of rows to generate.
+	// Samples is the number of rows to generate. Defaults to 100.
 	Samples int
-	// Features is the number of columns.
+	// Features is the number of columns. Defaults to 10.
 	Features int
-	// Noise is the standard deviation of the additive Gaussian noise.
+	// Noise is the standard deviation of the additive Gaussian noise. Defaults
+	// to 0.1. Larger values make the target less predictable.
 	Noise float64
-	// Seed makes generation deterministic when non-zero.
+	// Seed makes generation deterministic when non-zero. Use the same seed to
+	// reproduce the same dataset.
 	Seed int64
 }
 
-// RegressionOption configures MakeRegression.
+// RegressionOption configures MakeRegression. Constructors accept variadic
+// options so dataset generation can be customized without changing the call
+// signature.
 type RegressionOption = skgo.Option[RegressionConfig]
 
 // WithSamples sets the number of samples.
@@ -38,6 +45,17 @@ func WithSeed(v int64) RegressionOption { return func(c *RegressionConfig) { c.S
 
 // MakeRegression generates a synthetic linear-regression dataset drawn from a
 // random linear model with Gaussian noise.
+//
+// Use MakeRegression to create data for experimenting with regressors. X is a
+// matrix with one row per sample and one column per feature. y is the target,
+// one value per sample, computed as a random linear combination of the features
+// plus Gaussian noise.
+//
+// By default MakeRegression generates 100 samples with 10 features and 0.1
+// noise. Use the With* options to control size, noise, and determinism.
+//
+// Returns X, y, and an error. Returns ErrInvalidInput when samples or features
+// is not positive.
 func MakeRegression(opts ...RegressionOption) (X [][]float64, y []float64, err error) {
 	cfg := RegressionConfig{Samples: 100, Features: 10, Noise: 0.1}
 	skgo.Apply(&cfg, opts)
@@ -68,6 +86,9 @@ func MakeRegression(opts ...RegressionOption) (X [][]float64, y []float64, err e
 }
 
 // LoadIris returns the classic Iris dataset (planned).
+//
+// It is not yet implemented and returns ErrNotImplemented. Call it only once
+// the dataset loader is added to the roadmap.
 func LoadIris() (X [][]float64, y []int, err error) {
 	return nil, nil, skgo.ErrNotImplemented
 }
